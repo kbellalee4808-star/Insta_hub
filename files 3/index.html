@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>벨라 | 크루즈여행 노마드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAF7F2;--card:#FFFFFF;--ocean:#1B6B8A;--ocean-deep:#0E4558;--coral:#E8735A;--gold:#D4A853;--ink:#333;--muted:#999}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.hero{position:relative;padding:60px 24px 56px;text-align:center;background:linear-gradient(165deg,#1B6B8A,#0E4558);overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-30%;width:160%;height:160%;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.05) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(212,168,83,.08) 0%,transparent 40%)}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:50px;background:var(--bg);border-radius:50% 50% 0 0}
+.profile{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--coral));padding:3px;margin:0 auto 20px;position:relative;z-index:1}
+.profile img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--ocean-deep)}
+.hero h1{font-family:'Playfair Display',serif;font-size:20px;color:white;font-weight:600;position:relative;z-index:1;margin-bottom:6px}
+.hero .handle{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:1.5px;position:relative;z-index:1;margin-bottom:20px}
+.hero .bio{font-size:13.5px;color:rgba(255,255,255,.88);line-height:1.9;position:relative;z-index:1;font-weight:300;max-width:300px;margin:0 auto}
+.hero .bio strong{color:var(--gold);font-weight:600}
+.now{margin:24px 20px 14px;padding:18px 20px;background:linear-gradient(135deg,var(--coral),#D45E45);border-radius:14px;color:white;text-decoration:none;display:block;position:relative;overflow:hidden;transition:transform .2s}
+.now:active{transform:scale(.97)}
+.now::after{content:'→';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.5}
+.now-tag{font-size:10px;font-weight:800;letter-spacing:2px;opacity:.7;margin-bottom:5px}
+.now-title{font-size:15px;font-weight:800;margin-bottom:4px}
+.now-desc{font-size:11.5px;opacity:.8}
+.links{padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.04);text-decoration:none;color:var(--ink);transition:transform .15s;position:relative}
+.link:active{transform:scale(.97)}
+.link::after{content:'→';position:absolute;right:18px;font-size:14px;color:var(--muted);opacity:.3}
+.link-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.link h3{font-size:14px;font-weight:600;margin-bottom:2px}
+.link p{font-size:11px;color:var(--muted);line-height:1.4}
+.ic1{background:#C8D8E4}.ic2{background:#B8CDD6}.ic3{background:#D5C8A3}.ic4{background:#C4B8D4}.ic5{background:#D4B8C8}
+.footer{text-align:center;padding:24px 20px 44px}
+.social{display:flex;justify-content:center;gap:14px;margin-bottom:14px}
+.social a{width:40px;height:40px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.footer p{font-size:10px;color:#ccc;letter-spacing:.5px}
+.yt-section{margin:12px 20px 4px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.yt-section .yt-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.yt-section .yt-header h3{font-size:14px;font-weight:700}
+.yt-section .yt-header a{font-size:11px;color:var(--ocean);text-decoration:none;font-weight:600}
+.yt-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000}
+.yt-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.now,.link{animation:fadeUp .45s ease both}
+.now{animation-delay:.05s}
+.link:nth-child(1){animation-delay:.1s}.link:nth-child(2){animation-delay:.16s}.link:nth-child(3){animation-delay:.22s}.link:nth-child(4){animation-delay:.28s}.link:nth-child(5){animation-delay:.34s}
+@media(min-width:480px){body{display:flex;justify-content:center;background:#EDE8E0}.wrap{width:100%;max-width:420px;background:var(--bg);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.08)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="profile"><img src="profile.jpeg" alt="벨라"></div>
+    <h1>벨라 | 크루즈여행 노마드</h1>
+    <div class="handle">@bellaleeon</div>
+    <div class="bio">
+      월급 190 공무원 → 바다 위 노마드 🚢<br>
+      <strong>「세상에 지지 않을 용기」</strong> 저자 ✍️<br>
+      자유여행 정보 공유 중
+    </div>
+  </div>
+
+  <a href="phuket.html" class="now">
+    <div class="now-tag">📍 NOW TRAVELING</div>
+    <div class="now-title">🇹🇭 푸켓 자유여행 완벽 가이드</div>
+    <div class="now-desc">날씨·명소·섬투어·카페·숙소·항공 총정리</div>
+  </a>
+
+  <!-- YouTube — 아래 VIDEO_ID를 니 영상 ID로 바꿔! (예: dQw4w9WgXcQ) -->
+  <div class="yt-section">
+    <div class="yt-header">
+      <h3>▶️ 7급퇴사 세계여행</h3>
+      <a href="https://youtube.com/@bellaleeon?si=qkncT98f6cSHtoUL" target="_blank">채널 보기 →</a>
+    </div>
+    <div class="yt-wrap">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=UU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="links">
+    <a href="cruise.html" class="link">
+      <div class="link-icon ic2">🚢</div>
+      <div><h3>크루즈 100만원대 여행법</h3><p>초보자도 가능한 럭셔리 크루즈</p></div>
+    </a>
+    <a href="https://link.coupang.com/a/ekWFUn" target="_blank" class="link">
+      <div class="link-icon ic3">📖</div>
+      <div><h3>「세상에 지지 않을 용기」</h3><p>벨라의 퇴사·여행 에세이</p></div>
+    </a>
+    <a href="gear.html" class="link">
+      <div class="link-icon ic4">🎒</div>
+      <div><h3>여행 필수템 추천</h3><p>200일 여행러의 진짜 추천템 모음</p></div>
+    </a>
+    <a href="https://whattime.co.kr/bellaleeon" target="_blank" class="link">
+      <div class="link-icon" style="background:#A8D4C4">📅</div>
+      <div><h3>벨라와 1:1 여행 토크</h3><p>30분 · 크루즈·여행 뭐든 물어보세요</p></div>
+    </a>
+    <a href="https://open.kakao.com/o/sbJudavg" target="_blank" class="link">
+      <div class="link-icon ic5">💬</div>
+      <div><h3>여행 질문 · 상담</h3><p>카카오톡 오픈채팅으로 물어보세요</p></div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div class="social">
+      <a href="https://instagram.com/bellaleeon" target="_blank">📷</a>
+      <a href="https://youtube.com/@bellaleeon" target="_blank">▶️</a>
+      <a href="https://threads.net/@bellaleeon" target="_blank">🧵</a>
+    </div>
+    <p>© 2026 Bella Lee — 세상은 넓고 갈 곳은 많다</p>
+  </div>
+</div>
+</body>
+</html>
